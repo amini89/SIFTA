@@ -33,3 +33,18 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
+// Fetch the open-source Vazirmatn font before Android resource processing.
+val downloadVazirmatn by tasks.registering {
+    val fontFile = file("src/main/res/font/vazirmatn.ttf")
+    outputs.file(fontFile)
+    doLast {
+        if (!fontFile.exists()) {
+            fontFile.parentFile.mkdirs()
+            java.net.URL("https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf").openStream().use { input ->
+                fontFile.outputStream().use { output -> input.copyTo(output) }
+            }
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(downloadVazirmatn) }
