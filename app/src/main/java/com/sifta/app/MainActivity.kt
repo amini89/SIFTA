@@ -74,7 +74,7 @@ private fun SiftaApp() {
     val direction = if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     val t: (String, String) -> String = { fa, en -> if (rtl) fa else en }
 
-    val siftaFont = FontFamily(Font(R.font.vazirmatn))
+    val siftaFont = if (isPersian) FontFamily(Font(R.font.vazirmatn)) else FontFamily(Font(R.font.inter))
     val baseTypography = Typography()
     val siftaTypography = Typography(
         headlineMedium = baseTypography.headlineMedium.copy(fontFamily = siftaFont, fontWeight = FontWeight.Bold),
