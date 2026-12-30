@@ -36,17 +36,24 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 
-// Fetch the open-source Vazirmatn font before Android resource processing.
-val downloadVazirmatn by tasks.registering {
-    val fontFile = file("src/main/res/font/vazirmatn.ttf")
-    outputs.file(fontFile)
+// Fetch open-source typefaces before Android resource processing.
+val downloadFonts by tasks.registering {
+    val fontDirectory = file("src/main/res/font")
+    val fontFiles = mapOf(
+        "vazirmatn.ttf" to "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf",
+        "inter.ttf" to "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+    )
+    outputs.files(fontFiles.keys.map { file("$fontDirectory/$it") })
     doLast {
-        if (!fontFile.exists()) {
-            fontFile.parentFile.mkdirs()
-            URL("https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf").openStream().use { input ->
-                fontFile.outputStream().use { output -> input.copyTo(output) }
+        fontFiles.forEach { (name, address) ->
+            val destination = file("$fontDirectory/$name")
+            if (!destination.exists()) {
+                destination.parentFile.mkdirs()
+                URL(address).openStream().use { input ->
+                    destination.outputStream().use { output -> input.copyTo(output) }
+                }
             }
         }
     }
 }
-tasks.named("preBuild").configure { dependsOn(downloadVazirmatn) }
+tasks.named("preBuild").configure { dependsOn(downloadFonts) }
