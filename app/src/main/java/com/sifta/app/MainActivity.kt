@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,10 +74,20 @@ private fun SiftaApp() {
     val direction = if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     val t: (String, String) -> String = { fa, en -> if (rtl) fa else en }
 
+    val siftaFont = FontFamily(Font(R.font.vazirmatn))
+    val baseTypography = Typography()
+    val siftaTypography = Typography(
+        headlineMedium = baseTypography.headlineMedium.copy(fontFamily = siftaFont, fontWeight = FontWeight.Bold),
+        titleLarge = baseTypography.titleLarge.copy(fontFamily = siftaFont, fontWeight = FontWeight.Bold),
+        titleMedium = baseTypography.titleMedium.copy(fontFamily = siftaFont, fontWeight = FontWeight.SemiBold),
+        bodyLarge = baseTypography.bodyLarge.copy(fontFamily = siftaFont),
+        bodyMedium = baseTypography.bodyMedium.copy(fontFamily = siftaFont),
+        labelLarge = baseTypography.labelLarge.copy(fontFamily = siftaFont, fontWeight = FontWeight.SemiBold)
+    )
     MaterialTheme(colorScheme = darkColorScheme(
         background = Ink, surface = Panel, primary = Violet, secondary = Mint,
         onBackground = Color(0xFFF5F4FF), onSurface = Color(0xFFF5F4FF)
-    )) {
+    ), typography = siftaTypography) {
         CompositionLocalProvider(LocalLayoutDirection provides direction) {
             Column(Modifier.fillMaxSize().background(Ink)) {
                 TopBar(isPersian = rtl, onLanguage = { isPersian = !isPersian })
