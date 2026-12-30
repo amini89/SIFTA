@@ -6,6 +6,7 @@ SIFTA starts with a polished dashboard for notes and tasks. Persian is the defau
 
 ## Current MVP
 - Persian / English language switch
+- Vazirmatn typography for Persian and Inter for English
 - RTL / LTR layout direction
 - Dashboard with daily overview
 - Create and complete tasks
