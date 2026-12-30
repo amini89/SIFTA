@@ -1,3 +1,5 @@
+import java.net.URL
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -41,7 +43,7 @@ val downloadVazirmatn by tasks.registering {
     doLast {
         if (!fontFile.exists()) {
             fontFile.parentFile.mkdirs()
-            java.net.URL("https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf").openStream().use { input ->
+            URL("https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf").openStream().use { input ->
                 fontFile.outputStream().use { output -> input.copyTo(output) }
             }
         }
